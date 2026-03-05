@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Detector - AI-Powered Detection System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🔍</span>
+                <h1>Fake News Detector</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#detector" class="nav-link">Detector</a></li>
+                <li><a href="#history" class="nav-link">History</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+            <div class="status-indicator">
+                <span id="status-dot" class="status-dot disconnected"></span>
+                <span id="status-text" class="status-text">Checking...</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h2>AI-Powered Fake News Detection</h2>
+                    <p>Detect misinformation and fake news with advanced machine learning models</p>
+                    <button class="btn btn-primary" onclick="scrollToSection('detector')">Start Detection</button>
+                </div>
+                <div class="hero-image">
+                    <div class="illustration">
+                        <span class="icon">📰</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="features">
+                <h3>Features</h3>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🤖</div>
+                        <h4>Advanced AI</h4>
+                        <p>Machine learning models trained on thousands of news articles</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h4>Real-time Processing</h4>
+                        <p>Get instant predictions with confidence scores</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💾</div>
+                        <h4>Cloud Storage</h4>
+                        <p>All predictions stored in MongoDB Atlas for history tracking</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h4>Detailed Analytics</h4>
+                        <p>View prediction history and confidence metrics</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detector Section -->
+        <section id="detector" class="section">
+            <h2>News Verification Tool</h2>
+            
+            <div class="detector-container">
+                <!-- Input Area -->
+                <div class="input-area">
+                    <div class="input-card">
+                        <h3>Enter News Article</h3>
+                        <textarea 
+                            id="newsInput" 
+                            class="text-input" 
+                            placeholder="Paste your news article here... Include title and content for better accuracy."
+                            rows="8"
+                        ></textarea>
+                        <div class="input-actions">
+                            <button id="predictBtn" class="btn btn-primary" onclick="predictNews()">
+                                Analyze Now
+                            </button>
+                            <button class="btn btn-secondary" onclick="clearInput()">Clear</button>
+                        </div>
+                        <div id="charCount" class="char-count">0 / 5000 characters</div>
+                    </div>
+                </div>
+
+                <!-- Results Area -->
+                <div class="results-area">
+                    <div id="loadingSpinner" class="loading-spinner hidden">
+                        <div class="spinner"></div>
+                        <p>Analyzing article...</p>
+                    </div>
+
+                    <div id="resultCard" class="result-card hidden">
+                        <div class="result-header">
+                            <h3>Detection Result</h3>
+                            <span id="resultIcon" class="result-icon"></span>
+                        </div>
+
+                        <div class="result-content">
+                            <div class="prediction-box">
+                                <div class="prediction-label">Prediction:</div>
+                                <div id="predictionResult" class="prediction-result"></div>
+                            </div>
+
+                            <div class="confidence-box">
+                                <div class="confidence-label">Confidence Score:</div>
+                                <div class="confidence-bar-container">
+                                    <div id="confidenceBar" class="confidence-bar"></div>
+                                </div>
+                                <div id="confidenceScore" class="confidence-score">0%</div>
+                            </div>
+
+                            <div class="result-message">
+                                <id id="resultMessage" class="message-text"></id>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-secondary" onclick="resetResults()">Analyze Another</button>
+                    </div>
+
+                    <div id="errorMessage" class="error-message hidden"></div>
+                </div>
+            </div>
+
+            <!-- How It Works -->
+            <div class="how-it-works">
+                <h3>How It Works</h3>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Input</h4>
+                            <p>Paste the news article you want to verify</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Processing</h4>
+                            <p>AI analyzes text using trained ML models</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Result</h4>
+                            <p>Get instant prediction with confidence score</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Storage</h4>
+                            <p>Result saved in database for history tracking</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section id="history" class="section">
+            <h2>Prediction History</h2>
+            
+            <div class="history-container">
+                <div class="history-controls">
+                    <button id="loadHistoryBtn" class="btn btn-primary" onclick="loadPredictionHistory()">
+                        Load History
+                    </button>
+                    <button class="btn btn-secondary" onclick="clearHistory()">Clear Local History</button>
+                </div>
+
+                <div id="historyLoading" class="loading-spinner hidden">
+                    <div class="spinner"></div>
+                    <p>Loading prediction history...</p>
+                </div>
+
+                <div id="historyContent" class="history-content hidden">
+                    <div id="historyList" class="history-list"></div>
+                </div>
+
+                <div id="historyEmpty" class="empty-state">
+                    <div class="empty-icon">📭</div>
+                    <h3>No Predictions Yet</h3>
+                    <p>Make your first prediction to see it here</p>
+                </div>
+
+                <div id="historyError" class="error-message hidden"></div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <h2>About This Application</h2>
+            
+            <div class="about-content">
+                <div class="about-card">
+                    <h3>🎯 Mission</h3>
+                    <p>To help users identify misinformation and fake news using advanced artificial intelligence and machine learning technology.</p>
+                </div>
+
+                <div class="about-card">
+                    <h3>📚 Technology Stack</h3>
+                    <ul>
+                        <li><strong>Backend:</strong> Python, Flask</li>
+                        <li><strong>Machine Learning:</strong> Scikit-learn, NLTK</li>
+                        <li><strong>Database:</strong> MongoDB Atlas (Cloud)</li>
+                        <li><strong>Frontend:</strong> HTML5, CSS3, Vanilla JavaScript</li>
+                        <li><strong>NLP:</strong> TF-IDF Vectorization</li>
+                    </ul>
+                </div>
+
+                <div class="about-card">
+                    <h3>🤖 ML Models</h3>
+                    <ul>
+                        <li><strong>Logistic Regression</strong> - Primary classifier</li>
+                        <li><strong>Multinomial Naive Bayes</strong> - Backup classifier</li>
+                        <li><strong>Vectorization:</strong> TF-IDF with 5000 features</li>
+                        <li><strong>Training Data:</strong> 42,908 news articles</li>
+                    </ul>
+                </div>
+
+                <div class="about-card">
+                    <h3>📊 Performance Metrics</h3>
+                    <ul>
+                        <li>Accuracy: ~98.5%</li>
+                        <li>Precision: High</li>
+                        <li>Recall: High</li>
+                        <li>F1-Score: Optimized</li>
+                    </ul>
+                </div>
+
+                <div class="about-card">
+                    <h3>⚠️ Disclaimer</h3>
+                    <p>This tool is designed for educational purposes. Misinformation detection requires human expert review. Always verify information from multiple trusted sources before making decisions.</p>
+                </div>
+
+                <div class="about-card">
+                    <h3>📞 API Documentation</h3>
+                    <p>
+                        <strong>Base URL:</strong> http://localhost:5000<br>
+                        <strong>POST /predict</strong> - Make predictions<br>
+                        <strong>GET /health</strong> - Check API status<br>
+                        <strong>GET /predictions-history</strong> - Get history
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Fake News Detector. All rights reserved.</p>
+            <p>Powered by Machine Learning • Built with Python • Deployed on Flask</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
